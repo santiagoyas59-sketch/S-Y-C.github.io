@@ -1,0 +1,39 @@
+{
+    "configuracion": {
+        "nombreLocal": "ZONA GAMER",
+        "colorAcentoPrincipal": "#55EBFF",
+        "colorAcentoPrincipalRGB": "85, 235, 255",
+        "moneda": "$",
+        "textos": {
+            "tituloInicio": "BIENVENIDOS A LA ZONA GAMER",
+            "parrafoInicio": "Tu centro de alquiler de equipos de alta tecnología para experiencias de juego inmersivas. ¡Alquila, juega y domina!",
+            "parrafoServicios": "Descubre nuestra selección de equipos de última generación y clásicos, listos para brindarte horas de diversión. Haz clic en el equipo para ver sus tarifas detalladas.",
+            "parrafoTarifas": "Precios accesibles por tiempo de alquiler, para que disfrutes sin preocupaciones.",
+            "parrafoReservaciones": "Escanea nuestro código QR para iniciar una conversación de WhatsApp y asegurar tu equipo. ¡Tu próxima sesión de juego te espera!",
+            "waPlaceholder": "(Reemplaza XXXXXXXXXX con tu número de WhatsApp)"
+        },
+        "whatsapp": {
+            "numero": "XXXXXXXXXX",
+            "mensajeInicial": "Hola, me gustaría hacer una reserva en ZONA GAMER."
+        },
+        "qr": {
+            "url": "https://4qrcode.com/scan-qr-code.php?lang=es" 
+        },
+        "servicios": [
+            { "id": "ps5", "nombre": "PlayStation 5", "emoji": "🎮" },
+            { "id": "pcgamer", "nombre": "PC Gamer (Alta Gama)", "emoji": "💻" },
+            { "id": "simulador", "nombre": "Simulador de Carreras/Vuelo", "emoji": "🏎️" },
+            { "id": "xbox360", "nombre": "Xbox 360 (Clásico)", "emoji": "🕹️" }
+        ],
+        "tarifas": [
+            { "id": "ps5", "equipo": "PlayStation 5", "hora1": 8000, "hora3": 20000, "dia": 50000 },
+            { "id": "pcgamer", "equipo": "PC Gamer (Alta Gama)", "hora1": 10000, "hora3": 25000, "dia": 65000 },
+            { "id": "simulador", "equipo": "Simulador de Carreras/Vuelo", "hora1": 15000, "hora3": 40000, "dia": 100000 },
+            { "id": "xbox360", "equipo": "Xbox 360 (Clásico)", "hora1": 5000, "hora3": 12000, "dia": 30000 }
+        ],
+        "reseñas": [
+            { "nombre": "JugadorX_77", "texto": "¡La PS5 es increíble! Alquiler fácil y los equipos impecables. Volveré pronto." },
+            { "nombre": "SpeedDemon", "texto": "El simulador de carreras es una locura, la experiencia es 10/10. Muy buen servicio y tarifas accesibles." }
+        ]
+    }
+}

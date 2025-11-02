@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZONA GAMER - Alquiler de Equipos Tecnológicos</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div id="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <div class="container">
+                <div class="logo" id="nombre-local-header">ZONA GAMER</div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#tarifas">Tarifas</a></li>
+                        <li><a href="#reseñas">Reseñas</a></li>
+                        <li><a href="#reservaciones">Reservaciones</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section id="inicio">
+            <div class="container">
+                <h1 id="titulo-inicio">BIENVENIDOS A LA ZONA GAMER</h1>
+                <p id="parrafo-inicio">Tu centro de alquiler de equipos de alta tecnología para experiencias de juego inmersivas. ¡Alquila, juega y domina!</p>
+            </div>
+        </section>
+
+        <section id="servicios">
+            <div class="container">
+                <h2>🕹️ Nuestros Servicios</h2>
+                <p style="font-size: 1.1em; margin-bottom: 40px; max-width: 700px;" id="parrafo-servicios">Descubre nuestra selección de equipos de última generación y clásicos, listos para brindarte horas de diversión. Haz clic en el equipo para ver sus tarifas detalladas.</p>
+                
+                <div class="servicios-grid" id="servicios-grid-container">
+                    </div>
+            </div>
+        </section>
+
+        <section id="tarifas">
+            <div class="container">
+                <h2>💰 Nuestras Tarifas</h2>
+                <p style="font-size: 1.1em; max-width: 700px;" id="parrafo-tarifas">Precios accesibles por tiempo de alquiler, para que disfrutes sin preocupaciones.</p>
+
+                <table class="tarifas-tabla">
+                    <thead>
+                        <tr>
+                            <th>Equipo</th>
+                            <th>1 Hora</th>
+                            <th>3 Horas</th>
+                            <th>Día Completo (8H)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tarifas-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="reservaciones">
+            <div class="container">
+                <h2>📱 Reservaciones Rápidas</h2>
+                <p style="font-size: 1.1em; margin-bottom: 30px; max-width: 700px;" id="parrafo-reservaciones">Escanea nuestro código QR para iniciar una conversación de WhatsApp y asegurar tu equipo. ¡Tu próxima sesión de juego te espera!</p>
+                
+                <div class="reserva-box">
+                    <div class="qr-placeholder">
+                        <img id="c:\Users\E-mouse20\Downloads\IyArz3.jpg" src="" alt="Código QR para WhatsApp de ZONA GAMER">
+                    </div>
+                    
+                    <p style="font-size: 1.2em; font-weight: bold; margin-bottom: 15px;">¿No puedes escanear?</p>
+                    <a id="whatsapp-link" href="#" target="_blank" class="whatsapp-link">
+                        Reservar por WhatsApp
+                    </a>
+                    <p style="font-size: 0.9em; margin-top: 10px; color: #aaa;" id="wa-placeholder-text">(Reemplaza XXXXXXXXXX con tu número de WhatsApp)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reseñas">
+            <div class="container">
+                <h2>⭐ Lo que dicen nuestros clientes</h2>
+                
+                <div id="reviews-display" class="reviews-grid">
+                    </div>
+
+                <div class="review-form-container">
+                    <h3>¡Deja tu Reseña!</h3>
+                    <form id="review-form">
+                        <input type="text" id="nombre" placeholder="Tu Nombre o Nickname" required>
+                        <textarea id="texto-reseña" rows="4" placeholder="Escribe tu experiencia aquí..." required></textarea>
+                        <div id="mensaje-validacion"></div>
+                        <button type="submit">Enviar Reseña</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div> 
+
+    <script src="script.js"></script>
+</body>
+</html>

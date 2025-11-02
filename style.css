@@ -1,0 +1,605 @@
+/* ======================================= */
+/* === ESTILOS CSS BASE === */
+/* ======================================= */
+
+:root {
+    /* Las siguientes 3 variables serán sobreescritas por script.js */
+    --color-fondo: #0a0a14;
+    --color-secundario: #1a1a2e;
+    --color-resaltado-rgb: 85, 235, 255; /* RGB para brillo (55EBFF) */
+    
+    --color-texto-principal: #e0e0e0;
+    --color-resaltado: rgb(var(--color-resaltado-rgb));
+    --color-exito: #4caf50;
+    --color-error: #f44336;
+}
+
+/* TIPOGRAFÍA BASE (Estilo moderno/gamer) */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Contenedor para el efecto de carga */
+#loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    opacity: 1;
+    visibility: visible;
+}
+
+#loader-wrapper.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader {
+    width: 80px;
+    height: 80px;
+    border: 8px solid #2a2a40;
+    border-top: 8px solid var(--color-resaltado);
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Contenido principal oculto hasta que cargue */
+#main-content {
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+#main-content.visible {
+    opacity: 1;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+/* ==================== */
+/* BARRA DE NAVEGACIÓN */
+/* ==================== */
+header {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-principal);
+    padding: 15px 0;
+    border-bottom: 3px solid var(--color-resaltado);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--color-resaltado);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(var(--color-resaltado-rgb), 0.7);
+    transition: text-shadow 0.3s ease-in-out;
+}
+.logo:hover {
+    text-shadow: 0 0 15px rgba(var(--color-resaltado-rgb), 1);
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--color-texto-principal);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 8px 15px;
+    transition: color 0.3s ease-in-out, border-bottom 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    border-radius: 5px;
+}
+
+nav ul li a:hover {
+    color: var(--color-resaltado);
+    background-color: rgba(var(--color-resaltado-rgb), 0.1);
+    border-bottom: 2px solid var(--color-resaltado);
+}
+
+/* ==================== */
+/* SECCIONES COMUNES */
+/* ==================== */
+section {
+    padding: 100px 0;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+section:nth-child(odd) {
+    background-color: var(--color-fondo);
+}
+section:nth-child(even) {
+    background-color: var(--color-secundario);
+}
+
+
+h2 {
+    font-size: 3em;
+    margin-bottom: 60px;
+    color: var(--color-resaltado);
+    text-shadow: 0 0 10px rgba(var(--color-resaltado-rgb), 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 15px;
+}
+h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--color-resaltado);
+    border-radius: 2px;
+}
+
+/* APLICAMOS EL CENTRADO DE TEXTO A LOS PÁRRAFOS DESCRIPTIVOS */
+#inicio p, 
+#servicios p, 
+#tarifas p, 
+#reservaciones p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ==================== */
+/* SECCIÓN INICIO */
+/* ==================== */
+#inicio {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0a14 0%, #1a1a2e 50%, #0a0a14 100%);
+    animation: gradient-anim 10s ease infinite alternate;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gradient-anim {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+#inicio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(var(--color-resaltado-rgb), 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+#titulo-inicio {
+    font-size: 4.5em;
+    margin-bottom: 30px;
+    color: var(--color-resaltado);
+    text-shadow: 0 0 20px rgba(var(--color-resaltado-rgb), 1);
+    animation: pulse-glow 2s infinite alternate;
+}
+
+@keyframes pulse-glow {
+    0% { text-shadow: 0 0 10px rgba(var(--color-resaltado-rgb), 0.7); }
+    100% { text-shadow: 0 0 25px rgba(var(--color-resaltado-rgb), 1); }
+}
+
+#parrafo-inicio {
+    font-size: 1.4em;
+    max-width: 700px;
+    color: var(--color-texto-principal);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+}
+
+/* ==================== */
+/* SECCIÓN SERVICIOS */
+/* ==================== */
+.servicios-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.servicio-item {
+    background-color: var(--color-fondo);
+    border: 2px solid var(--color-secundario);
+    border-radius: 15px;
+    padding: 40px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.servicio-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    background: linear-gradient(45deg, transparent 40%, var(--color-resaltado) 50%, transparent 60%);
+    background-size: 200% 200%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: rotate-border 3s linear infinite;
+    z-index: 0;
+}
+.servicio-item:hover::before {
+    opacity: 1;
+}
+@keyframes rotate-border {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.servicio-item-content {
+    position: relative;
+    z-index: 1;
+}
+
+.servicio-item:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 30px rgba(var(--color-resaltado-rgb), 0.3);
+    border-color: rgba(var(--color-resaltado-rgb), 0.7);
+}
+
+.servicio-item .emoji {
+    font-size: 5em;
+    display: block;
+    margin-bottom: 15px;
+    transition: font-size 0.3s ease-in-out, transform 0.3s ease-in-out;
+    line-height: 1;
+}
+
+.servicio-item:hover .emoji {
+    font-size: 5.5em;
+    transform: rotateY(15deg);
+}
+
+.servicio-item h3 {
+    margin: 10px 0 0 0;
+    color: var(--color-resaltado);
+    font-size: 1.4em;
+    letter-spacing: 1px;
+}
+
+/* ==================== */
+/* SECCIÓN TARIFAS */
+/* ==================== */
+.tarifas-tabla {
+    width: 90%;
+    max-width: 900px;
+    border-collapse: collapse;
+    margin-top: 50px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tarifas-tabla th, .tarifas-tabla td {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid #3a3a50;
+}
+
+.tarifas-tabla th {
+    background-color: var(--color-resaltado);
+    color: var(--color-fondo);
+    font-size: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tarifas-tabla tr:nth-child(even) {
+    background-color: #1a1a2e;
+}
+.tarifas-tabla tr:nth-child(odd) {
+    background-color: #2a2a40;
+}
+
+.tarifas-tabla tr:hover {
+    background-color: #3a3a50;
+}
+
+/* Clase para resaltar la fila al hacer clic en el servicio */
+.resaltar-tarifa {
+    background-color: rgba(var(--color-resaltado-rgb), 0.5) !important;
+    box-shadow: 0 0 20px rgba(var(--color-resaltado-rgb), 1);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ==================== */
+/* SECCIÓN RESERVACIONES */
+/* ==================== */
+#reservaciones {
+    text-align: center;
+    background-color: var(--color-fondo);
+}
+
+.reserva-box {
+    background-color: var(--color-secundario);
+    padding: 50px;
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 0 30px rgba(var(--color-resaltado-rgb), 0.4);
+    border: 2px solid var(--color-resaltado);
+}
+
+.qr-placeholder {
+    width: 250px;
+    height: 250px;
+    background-color: #fff;
+    margin: 30px auto;
+    border-radius: 10px;
+    border: 6px solid var(--color-resaltado);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1em;
+    overflow: hidden;
+}
+.qr-placeholder img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+.qr-placeholder p {
+    font-size: 0.9em;
+    margin: 0;
+    padding: 10px;
+}
+
+
+.whatsapp-link {
+    display: inline-block;
+    background-color: #25d366;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 30px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.whatsapp-link:hover {
+    background-color: #128c7e;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* ==================== */
+/* SECCIÓN RESEÑAS */
+/* ==================== */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.review-card {
+    background-color: var(--color-secundario);
+    padding: 25px;
+    border-left: 6px solid var(--color-resaltado);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+.review-card:hover {
+    transform: translateY(-5px);
+}
+
+.review-card strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-resaltado);
+    font-size: 1.1em;
+}
+
+.review-card p {
+    font-style: italic;
+    margin: 0;
+    color: var(--color-texto-principal);
+}
+
+/* Formulario de Reseñas */
+.review-form-container {
+    background-color: var(--color-secundario);
+    padding: 40px;
+    border-radius: 15px;
+    margin-top: 60px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid #3a3a50;
+    text-align: left;
+}
+
+.review-form-container h3 {
+    text-align: center;
+    color: var(--color-resaltado);
+    font-size: 1.8em;
+    margin-bottom: 30px;
+}
+
+.review-form-container input[type="text"],
+.review-form-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #4a4a60;
+    background-color: #2a2a40;
+    color: var(--color-texto-principal);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.review-form-container textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.review-form-container button {
+    background-color: var(--color-resaltado);
+    color: var(--color-fondo);
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    width: 100%;
+}
+
+.review-form-container button:hover {
+    background-color: rgba(var(--color-resaltado-rgb), 0.8);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+#mensaje-validacion {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+    font-weight: bold;
+    text-align: center;
+}
+#mensaje-validacion.error {
+    background-color: var(--color-error);
+    color: white;
+}
+#mensaje-validacion.exito {
+    background-color: var(--color-exito);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+    }
+    nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav ul li {
+        margin: 5px 10px;
+    }
+    #titulo-inicio {
+        font-size: 2.8em;
+    }
+    #parrafo-inicio {
+        font-size: 1.1em;
+    }
+    h2 {
+        font-size: 2em;
+    }
+    .servicios-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .servicio-item {
+        width: 80%;
+        max-width: 300px;
+    }
+    .tarifas-tabla {
+        width: 100%;
+    }
+    .tarifas-tabla th, .tarifas-tabla td {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+    .reserva-box {
+        padding: 30px;
+    }
+    .qr-placeholder {
+        width: 180px;
+        height: 180px;
+    }
+    .whatsapp-link {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+}
